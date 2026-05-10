@@ -1,102 +1,103 @@
-/* Carga de línea del preloader */
+/* --- ANIMACIONES DE CARGA --- */
 @keyframes loadLine {
   0% {
     width: 0;
+    opacity: 0;
   }
-
+  50% {
+    opacity: 1;
+  }
   100% {
     width: 100%;
+    opacity: 0.5;
   }
 }
 
-/* Bucle visual del scroll */
+/* --- EFECTO KEN BURNS (Zoom Cinematográfico) --- */
+@keyframes kenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.15);
+  }
+}
+
+.hero__background {
+  /* Aplicamos el efecto de zoom lento: 20 segundos de elegancia pura */
+  animation: kenBurns 20s ease-in-out infinite alternate;
+}
+
+/* --- ANIMACIÓN DE SCROLL (Línea infinita) --- */
 @keyframes scrollDown {
   0% {
     transform: translateY(-100%);
+    opacity: 0;
   }
-
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
   100% {
-    transform: translateY(200%);
+    transform: translateY(150%);
+    opacity: 0;
   }
 }
 
-/* Clases de aparición suave (Fade Up) */
+/* --- SISTEMA DE REVELACIÓN (Fade Up Premium) --- */
 .fade-up {
   opacity: 0;
-  transform: translateY(40px);
-  /* La animación se disparará vía JS, pero dejamos el estado inicial listo */
+  transform: translateY(30px);
+  filter: blur(10px); /* Empieza desenfocado para un efecto más suave */
+  transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-/* Estado activo para el JS */
-.fade-up.is-visible {
-  animation: fadeUpAnim 1.2s var(--ease-premium) forwards;
-}
-
-/* Si queremos que entren solos en la portada sin esperar al scroll */
-.hero__content .fade-up {
-  animation: fadeUpAnim 1.2s var(--ease-premium) forwards;
-  /* Pausamos la animación hasta que el preloader desaparezca vía JS */
-  animation-play-state: paused;
-}
-
+.fade-up.is-visible,
 .hero__content.play-animations .fade-up {
-  animation-play-state: running;
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
 }
 
-/* Retrasos escalonados para efecto cascada */
+/* Retrasos escalonados calculados para el ritmo visual */
 .delay-1 {
-  animation-delay: 0.3s;
+  transition-delay: 0.4s;
 }
-
 .delay-2 {
-  animation-delay: 0.5s;
+  transition-delay: 0.8s;
 }
-
 .delay-3 {
-  animation-delay: 0.7s;
+  transition-delay: 1.2s;
 }
-
 .delay-4 {
-  animation-delay: 1s;
+  transition-delay: 1.6s;
 }
 
-@keyframes fadeUpAnim {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+/* --- ANIMACIONES DE INTERACCIÓN --- */
 
-/* ============================================== */
-/* BLOQUE 4: ANIMACIONES MÚSICA                   */
-/* ============================================== */
-
-/* Giro suave tipo disco de vinilo */
+/* Giro tipo vinilo para el cover de música */
 @keyframes spinSlow {
   from {
     transform: rotate(0deg);
   }
-
   to {
     transform: rotate(360deg);
   }
 }
 
-/* Salto de las barras del ecualizador visual */
+/* Barras del ecualizador */
 @keyframes bounceBar {
   0% {
     transform: scaleY(0.3);
   }
-
   100% {
     transform: scaleY(1);
   }
 }
 
-/* ============================================== */
-/* BLOQUE 5: ANIMACIONES (SPINNER)                */
-/* ============================================== */
-
+/* Spinner de carga */
 @keyframes spin {
   to {
     transform: rotate(360deg);

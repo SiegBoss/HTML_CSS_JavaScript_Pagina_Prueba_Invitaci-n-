@@ -101,27 +101,30 @@
 
 /* --- TEXTOS HERO --- */
 .hero__pre-title {
-  font-size: 0.65rem;
+  font-size: clamp(0.6rem, 1.5vw, 0.7rem);
   text-transform: uppercase;
-  letter-spacing: 0.4em;
+  letter-spacing: 0.5em;
   margin-bottom: 2rem;
-  color: rgba(244, 244, 244, 0.7);
+  color: rgba(255, 255, 255, 0.7);
+  /* [MEJORA] Usamos padding-left para empujar el texto a la derecha y centrarlo ópticamente */
+  padding-left: 0.5em;
+  width: 100%;
 }
 
 .hero__title {
   font-family: var(--font-title);
-  font-size: clamp(4rem, 12vw, 8rem);
-  /* Texto fluido escalable */
+  font-size: clamp(3.5rem, 12vw, 8rem);
   font-weight: 300;
   line-height: 0.9;
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
+  width: 100%;
 }
 
 .hero__title .ampersand {
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-size: clamp(2rem, 6vw, 4rem);
   color: var(--accent-gold);
   font-style: italic;
   margin: 10px 0;
@@ -129,48 +132,82 @@
 
 .hero__quote {
   font-family: var(--font-title);
-  font-size: clamp(1.2rem, 3vw, 1.5rem);
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
   font-style: italic;
   color: var(--text-light);
   margin-bottom: 3rem;
-  opacity: 0.9;
+  opacity: 0.8;
+  width: 100%;
 }
 
+/* REDISEÑO DE FECHA: Centrado absoluto y espaciado */
 .hero__date {
-  font-size: 0.85rem;
-  letter-spacing: 0.5em;
-  padding: 18px 40px;
-  border: 1px solid var(--glass-border);
-  background: var(--glass-bg);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-  border-radius: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 3vw, 20px);
+  padding: 15px 25px;
+  border-top: 1px solid rgba(212, 175, 55, 0.3);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+  margin-bottom: 40px; /* [NUEVO] Espacio extra para que no choque con lo de abajo */
 }
 
-/* --- SCROLL INDICATOR --- */
+.date-item {
+  font-family: var(--font-body);
+  font-size: clamp(0.8rem, 2vw, 1rem);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  padding-left: 0.3em; /* [CORRECCIÓN] Empuja las letras a la derecha */
+}
+
+.date-item.month {
+  font-family: var(--font-title);
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  letter-spacing: 0.1em;
+  color: var(--accent-gold);
+  font-style: italic;
+  padding-left: 0;
+}
+
+.date-divider {
+  width: 4px;
+  height: 4px;
+  background-color: var(--accent-gold);
+  border-radius: 50%;
+  opacity: 0.6;
+}
+
+/* --- SCROLL INDICATOR CORREGIDO Y ALEJADO --- */
 .hero__scroll-indicator {
   position: absolute;
-  bottom: 50px;
+  /* [MEJORA] Usamos clamp para que en pantallas cortas se pegue más al borde y no choque */
+  bottom: clamp(15px, 4vh, 40px);
   left: 50%;
   transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 15px;
   z-index: 10;
 }
 
+.scroll-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
 .scroll-text {
-  font-size: 0.55rem;
+  font-size: 0.6rem;
   text-transform: uppercase;
-  letter-spacing: 0.3em;
-  color: rgba(244, 244, 244, 0.5);
+  letter-spacing: 0.4em;
+  color: rgba(255, 255, 255, 0.5);
+  padding-left: 0.4em; /* [CORRECCIÓN] Centrado perfecto con la línea */
 }
 
 .scroll-line {
   width: 1px;
-  height: 50px;
-  background: rgba(244, 244, 244, 0.1);
+  /* [NUEVO] Altura dinámica para que no ocupe tanto espacio en celulares */
+  height: clamp(40px, 8vh, 60px);
+  background: rgba(212, 175, 55, 0.2);
   position: relative;
   overflow: hidden;
 }
@@ -181,9 +218,9 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: 50%;
+  height: 40%;
   background: var(--accent-gold);
-  animation: scrollDown 2s infinite var(--ease-premium);
+  animation: scrollDown 2.5s infinite cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 /* ============================================== */
@@ -198,6 +235,7 @@
   letter-spacing: 0.4em;
   color: rgba(244, 244, 244, 0.5);
   margin-bottom: 15px;
+  text-align: center; /* Aseguramos que el subtítulo también esté centrado */
 }
 
 .section-title {
@@ -206,14 +244,20 @@
   font-weight: 300;
   color: var(--text-light);
   line-height: 1.1;
+  text-align: center; /* Forzamos el centrado del título */
 }
 
 .title-separator {
-  width: 60px;
-  height: 1px;
+  width: 100px; /* [MEJORA] Más larga para que funcione como un subrayado elegante */
+  height: 2px; /* [MEJORA] Un poquito más de grosor para que resalte el dorado */
   background-color: var(--accent-gold);
-  margin: 25px 0 35px;
+  /* [CRÍTICO] margin: 20px auto 40px; 
+     El 'auto' a los lados es lo que centra la línea matemáticamente */
+  margin: 20px auto 40px;
+  display: block; /* Asegura que respete los márgenes automáticos */
 }
+
+/* Eliminamos la regla antigua de .countdown__content .title-separator porque ahora ya es general */
 
 /* Centrar el separador automáticamente si el contenedor está centrado */
 .countdown__content .title-separator {
@@ -323,6 +367,32 @@
 
 .accent-box .countdown__number {
   color: var(--accent-gold);
+}
+
+/* --- BOTÓN AÑADIR AL CALENDARIO --- */
+.calendar-action {
+  margin-top: clamp(
+    30px,
+    6vw,
+    50px
+  ); /* Espaciado premium para que no choque con el reloj */
+  display: flex;
+  justify-content: center;
+}
+
+#btn-add-calendar {
+  background: rgba(212, 175, 55, 0.05); /* Un fondo dorado muy sutil */
+  border-color: rgba(212, 175, 55, 0.4);
+}
+
+#btn-add-calendar:hover {
+  background: var(--accent-gold);
+  color: var(--bg-dark);
+}
+
+#btn-add-calendar svg {
+  width: 20px;
+  height: 20px;
 }
 
 /* ============================================== */
@@ -456,39 +526,153 @@
   transform: scale(1.1);
 }
 
-/* --- CÓDIGO DE VESTIMENTA --- */
+/* --- SECCIÓN CÓDIGO DE VESTIMENTA MEJORADA --- */
+.dress-code {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: clamp(40px, 8vw, 60px) clamp(20px, 5vw, 40px);
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: rgba(10, 10, 10, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.dress-code__header {
+  margin-bottom: 30px;
+}
+
 .dress-code__icon svg {
-  width: 35px;
-  height: 35px;
-  color: var(--text-light);
-  opacity: 0.8;
+  width: 45px;
+  height: 45px;
+  color: var(--accent-gold);
   margin-bottom: 20px;
+  filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.3));
 }
 
 .dress-code__title {
   font-family: var(--font-title);
-  font-size: 1.8rem;
+  font-size: clamp(1.8rem, 4vw, 2.2rem);
   font-weight: 300;
   margin-bottom: 15px;
+  letter-spacing: 0.05em;
 }
 
 .dress-code__tag {
   display: inline-block;
-  padding: 8px 20px;
+  padding: 10px 25px;
   background: var(--accent-gold);
   color: var(--bg-dark);
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
   text-transform: uppercase;
-  margin-bottom: 20px;
-  font-weight: 600;
+  margin-bottom: 25px;
+  font-weight: 700;
+  border-radius: 100px; /* Estilo píldora consistente */
 }
 
 .dress-code__note {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   line-height: 1.8;
-  color: rgba(244, 244, 244, 0.6);
+  color: rgba(255, 255, 255, 0.7);
   font-style: italic;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* Botón de despliegue */
+.btn-dress-code {
+  margin-top: 30px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.arrow-icon {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.5s var(--ease-premium);
+}
+
+/* Cuando el acordeón esté abierto, giramos la flecha */
+.btn-dress-code.active .arrow-icon {
+  transform: rotate(180deg);
+}
+
+/* Contenedor Expandible */
+.outfits-expandable {
+  max-height: 0;
+  overflow: hidden;
+  transition:
+    max-height 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.5s ease;
+  opacity: 0;
+}
+
+.outfits-expandable.active {
+  max-height: 1000px; /* Un valor alto para permitir el crecimiento */
+  opacity: 1;
+  margin-top: 50px;
+}
+
+.outfits-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(15px, 3vw, 30px);
+  padding-bottom: 20px;
+}
+
+/* Tarjetas de Outfit */
+.outfit-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.outfit-card__img-wrapper {
+  width: 100%;
+  aspect-ratio: 3/4;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.outfit-card__img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.85) contrast(1.1);
+  transition: transform 0.8s var(--ease-premium);
+}
+
+.outfit-card:hover .outfit-card__img-wrapper img {
+  transform: scale(1.1);
+}
+
+.outfit-card__label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--accent-gold);
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.outfit-card__desc {
+  font-size: 0.85rem;
+  color: #fff;
+  font-weight: 300;
+}
+
+/* Ajustes para móviles muy pequeños */
+@media (max-width: 480px) {
+  .outfits-grid {
+    grid-template-columns: 1fr; /* Una columna en pantallas muy angostas */
+    gap: 40px;
+  }
 }
 
 /* ============================================== */
@@ -812,19 +996,26 @@
 }
 
 /* --- FORMULARIO PREMIUM --- */
+/* --- FORMULARIO PREMIUM --- */
 .rsvp__instruction {
   font-size: clamp(0.9rem, 2vw, 1rem);
-  color: rgba(244, 244, 244, 0.6);
+  color: rgba(255, 255, 255, 0.9); /* Casi blanco puro para resaltar */
   margin-bottom: clamp(30px, 5vw, 50px);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8); /* Sombra más fuerte para compensar la transparencia del fondo */
 }
 
 .rsvp__form {
   padding: clamp(30px, 5vw, 50px) clamp(20px, 4vw, 40px);
-  border-radius: 12px; /* Curva premium coincidente con el reloj */
+  border-radius: 12px;
   text-align: left;
-  /* Añadimos un borde y sombra muy sutiles para enmarcarlo y darle profundidad */
-  border: 1px solid var(--glass-border);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  /* [AJUSTE] Más transparente (0.4) pero con blur mantenido para legibilidad */
+  background: rgba(10, 10, 10, 0.4);
+  backdrop-filter: blur(
+    25px
+  ); /* Subimos un poco el blur para que el contraste sea elegante */
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
 }
 
 .form-group {
@@ -835,39 +1026,32 @@
 /* Estilo de inputs transparentes con borde inferior */
 .form-input {
   width: 100%;
-  padding: 12px 10px 12px 0; /* Más área táctil para los dedos */
+  padding: 12px 10px 12px 0;
   background: transparent;
   border: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-  color: var(--text-light);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4); /* Línea un poco más sólida */
+  color: #ffffff;
   font-family: var(--font-body);
-  font-size: 16px; /* [CRÍTICO] 16px exactos evitan que los iPhone hagan un zoom molesto al escribir */
+  font-size: 16px;
+  font-weight: 500;
   transition: all 0.3s var(--ease-premium);
-  border-radius: 0; /* Previene estilos redondeados nativos feos en iOS */
+  border-radius: 0;
   -webkit-appearance: none;
 }
 
 .form-input:focus {
   outline: none;
   border-bottom-color: var(--accent-gold);
-  background: rgba(
-    255,
-    255,
-    255,
-    0.02
-  ); /* Destello sutil de fondo al escribir */
+  background: rgba(255, 255, 255, 0.05);
 }
 
-/* Esconder el placeholder real para usar la Label flotante */
 .form-input::placeholder {
   color: transparent;
 }
 
-/* Selectores nativos (para evitar estilos por defecto del OS) */
 select.form-input {
-  color: rgba(244, 244, 244, 0.5);
+  color: #ffffff;
   cursor: pointer;
-  /* Flecha personalizada premium color oro */
   background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23d4af37%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
   background-repeat: no-repeat;
   background-position: right 10px top 50%;
@@ -875,28 +1059,26 @@ select.form-input {
   padding-right: 30px;
 }
 
-select.form-input:focus,
-select.form-input:valid {
-  color: var(--text-light); /* Se ilumina cuando eligen una opción */
-}
-
 select.form-input option {
-  background: var(--bg-dark);
-  color: var(--text-light);
+  background: #1a1a1a;
+  color: #ffffff;
 }
 
-/* Floating Label Animation */
 .form-label {
   position: absolute;
   top: 12px;
   left: 0;
   font-size: 16px;
-  color: rgba(244, 244, 244, 0.5);
+  color: rgba(
+    255,
+    255,
+    255,
+    0.85
+  ); /* Label muy clara para que se lea bien sobre el fondo transparente */
   pointer-events: none;
   transition: all 0.3s var(--ease-premium);
 }
 
-/* Cuando el input está en focus o NO está vacío, la etiqueta sube */
 .form-input:focus ~ .form-label,
 .form-input:not(:placeholder-shown) ~ .form-label {
   top: -20px;
@@ -904,18 +1086,19 @@ select.form-input option {
   color: var(--accent-gold);
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  text-shadow: none;
 }
 
 .textarea {
   resize: none;
-  min-height: 100px; /* Área digna para escribir recados largos en móvil */
+  min-height: 100px;
 }
 
 .btn-submit {
   width: 100%;
   margin-top: 10px;
   padding: clamp(15px, 3vw, 20px);
-  border-radius: 8px; /* Botón ligeramente más curvo para mayor amigabilidad táctil */
+  border-radius: 100px; /* Consistencia con los botones tipo píldora */
 }
 
 /* --- ESTADOS DEL MODAL QR --- */
@@ -1303,4 +1486,32 @@ select.form-input option {
     width: 40px;
     height: 40px;
   }
+}
+
+/* Ajuste para logos de marcas en tarjetas de regalo */
+.gift-card__brand-img {
+  width: auto;
+  height: clamp(35px, 5vw, 45px); /* Misma altura que tenían los iconos */
+  max-width: 100%;
+  object-fit: contain;
+  /* [TIP PREMIUM] Si quieres que los logos se vean dorados como el resto de la web, 
+     puedes usar este filtro (opcional): */
+  /* filter: brightness(0) saturate(100%) invert(80%) sepia(20%) saturate(1000%) hue-rotate(1deg); */
+  transition: transform 0.4s var(--ease-premium);
+}
+
+.gift-card:hover .gift-card__brand-img {
+  transform: scale(1.1);
+}
+
+.gift-card__brand-img {
+  opacity: 0.7;
+  transition:
+    opacity 0.4s,
+    transform 0.4s;
+}
+
+.gift-card:hover .gift-card__brand-img {
+  opacity: 1; /* Al pasar el mouse recuperan su color original */
+  transform: scale(1.1);
 }

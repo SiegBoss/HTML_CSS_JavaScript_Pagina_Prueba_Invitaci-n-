@@ -236,3 +236,65 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 });
+
+// ==========================================
+// CONTROLADOR DE OUTFITS (ACORDEÓN)
+// ==========================================
+document.addEventListener("DOMContentLoaded", () => {
+  const btnOutfits = document.getElementById("btn-show-outfits");
+  const outfitsContainer = document.getElementById("outfits-container");
+
+  if (!btnOutfits || !outfitsContainer) return;
+
+  btnOutfits.addEventListener("click", () => {
+    // 1. Alternamos la clase 'active' que dispara la animación CSS
+    btnOutfits.classList.toggle("active");
+    outfitsContainer.classList.toggle("active");
+
+    // 2. [UX] Cambiamos el texto dinámicamente para una mejor experiencia
+    const btnText = btnOutfits.querySelector("span");
+
+    if (outfitsContainer.classList.contains("active")) {
+      btnText.innerText = "Ocultar Sugerencias";
+
+      // 3. [Detalle Premium] Scroll suave automático hacia las fotos
+      // para que el usuario no se pierda el despliegue en pantallas pequeñas
+      setTimeout(() => {
+        outfitsContainer.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest",
+        });
+      }, 400);
+    } else {
+      btnText.innerText = "Sugerencias de Outfit";
+    }
+  });
+});
+
+// ==========================================
+// LÓGICA DE AGENDAR EN CALENDARIO
+// ==========================================
+document.addEventListener("DOMContentLoaded", () => {
+  const btnCalendar = document.getElementById("btn-add-calendar");
+
+  if (!btnCalendar) return;
+
+  btnCalendar.addEventListener("click", () => {
+    // Configuración del evento
+    const event = {
+      title: "Boda Elena & Mateo 🥂",
+      description:
+        "¡El gran día ha llegado! No olvides tu invitación digital. Nos vemos en el Templo Expiatorio.",
+      location: "Templo Expiatorio del Santísimo Sacramento, Guadalajara, Jal.",
+      startDate: "20261124T180000", // Formato: YYYYMMDDTHHmmss
+      endDate: "20261125T040000", // Termina a las 4 AM del día siguiente
+    };
+
+    // Construcción de URL para Google Calendar
+    const googleUrl = `https://www.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(event.title)}&dates=${event.startDate}/${event.endDate}&details=${encodeURIComponent(event.description)}&location=${encodeURIComponent(event.location)}`;
+
+    // En celulares, abrimos directamente Google Calendar por ser lo más universal
+    // Pero en una implementación Pro, podrías descargar un archivo .ics
+    window.open(googleUrl, "_blank");
+  });
+});
