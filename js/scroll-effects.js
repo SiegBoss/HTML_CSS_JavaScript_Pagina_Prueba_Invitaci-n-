@@ -1,25 +1,32 @@
 /**
- * scroll-effects.js - Control visual dinámico
- * Maneja el Parallax y las apariciones de elementos (Fade-Up) al hacer scroll.
+ * scroll-effects.js - Control visual dinámico PREMIUM
+ * Maneja el Parallax a 60FPS y las apariciones de elementos (Fade-Up).
  */
 
 document.addEventListener("DOMContentLoaded", () => {
-  // --- 1. EFECTO PARALLAX SUTIL PARA EL HERO ---
+  // --- 1. EFECTO PARALLAX FLUIDO A 60FPS ---
   const heroBg = document.querySelector(".hero__background");
 
-  // Usamos requestAnimationFrame implícito al vincularlo al evento scroll
-  // Movemos el fondo a un 40% de la velocidad de scroll del usuario (0.4)
-  window.addEventListener("scroll", () => {
-    const scrolled = window.scrollY;
+  let lastKnownScrollPosition = 0;
+  let ticking = false;
 
-    // Solo ejecutamos el parallax si estamos en la primera pantalla por rendimiento
-    if (heroBg && scrolled < window.innerHeight) {
-      heroBg.style.transform = `translateY(${scrolled * 0.4}px)`;
+  window.addEventListener("scroll", () => {
+    lastKnownScrollPosition = window.scrollY;
+
+    // requestAnimationFrame evita que el celular se trabe al hacer scroll
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        // Solo ejecutamos el parallax si estamos en la primera pantalla por rendimiento
+        if (heroBg && lastKnownScrollPosition < window.innerHeight) {
+          heroBg.style.transform = `translateY(${lastKnownScrollPosition * 0.4}px)`;
+        }
+        ticking = false;
+      });
+      ticking = true;
     }
   });
 
   // --- 2. INTERSECTION OBSERVER (APARICIONES EN SCROLL) ---
-  // Preparamos el terreno para las siguientes secciones (Historia, Reloj, etc.)
   const fadeElements = document.querySelectorAll(".fade-up");
 
   const observerOptions = {
@@ -33,13 +40,12 @@ document.addEventListener("DOMContentLoaded", () => {
       if (entry.isIntersecting) {
         // Añadimos la clase que dispara la animación CSS
         entry.target.classList.add("is-visible");
-        // Dejamos de observar para consumir menos memoria
+        // Dejamos de observar para consumir menos memoria y ahorrar batería del cel
         observer.unobserve(entry.target);
       }
     });
   }, observerOptions);
 
-  // Observar todos los elementos con .fade-up
   fadeElements.forEach((el) => {
     // Excluimos los del Hero, ya que esos los anima main.js al inicio
     if (!el.closest(".hero__content")) {

@@ -9,22 +9,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const preloader = document.getElementById("preloader");
   const heroContent = document.querySelector(".hero__content");
+  const startBtn = document.getElementById("start-experience");
 
-  // Simulamos un tiempo de carga estético para permitir que la línea dorada se dibuje
-  // En un entorno real con muchos assets, aquí se usaría el evento window.onload
+  // 1. Esperamos a que la línea dorada termine de dibujarse (1.5s) para mostrar el botón
   setTimeout(() => {
-    // Desvanecemos el preloader
-    preloader.classList.add("hidden");
-    document.body.classList.remove("no-scroll");
+    if (startBtn) {
+      startBtn.classList.add("show");
+    }
+  }, 1500);
 
-    // Activamos las animaciones del Hero con un ligero delay
-    // para un efecto de "revelación" cinematográfica
-    setTimeout(() => {
-      if (heroContent) {
-        heroContent.classList.add("play-animations");
-      }
-    }, 600); // 600ms después de que el preloader empieza a desaparecer
-  }, 2200); // 2.2 segundos de presencia del preloader
+  // 2. Esperamos el clic del usuario en el botón "Abrir Invitación"
+  if (startBtn) {
+    startBtn.addEventListener("click", () => {
+      // Ocultamos la pantalla negra
+      preloader.classList.add("hidden");
+      // Devolvemos el scroll al usuario
+      document.body.classList.remove("no-scroll");
+
+      // 3. Activamos las animaciones de la portada con un ligero delay cinemático
+      setTimeout(() => {
+        if (heroContent) {
+          heroContent.classList.add("play-animations");
+        }
+      }, 600);
+
+      // Nota: ¡La música ya se reproducirá automáticamente gracias al listener global en media-player.js!
+    });
+  }
 });
 
 // ==========================================
@@ -46,32 +57,27 @@ document.addEventListener("DOMContentLoaded", () => {
     // 1. Bloqueamos el scroll del fondo
     document.body.classList.add("no-scroll");
 
-    // 2. Inyectamos el iframe dinámicamente.
-    // Usamos una URL real de embed de Google Maps para Guadalajara/Zapopan para que se vea premium.
-    // Nota: En producción, usarías la variable mapUrl si tus data-map tienen URLs reales de embed.
+    // 2. [MEJORA CRÍTICA] Inyectamos el iframe usando la variable 'mapUrl' dinámica
+    // para que muestre el lugar exacto (Iglesia o Hacienda) según el botón.
     mapContainer.innerHTML = `
       <iframe 
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d119463.38887961234!2d-103.43398781350417!3d20.67393831804246!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8428b18cb52fd39b%3A0xd43d84746024768e!2sGuadalajara%2C%20Jal.!5e0!3m2!1ses-419!2smx!4v1700000000000!5m2!1ses-419!2smx" 
+        src="${mapUrl}" 
         allowfullscreen="" 
         loading="lazy" 
-        referrerpolicy="no-referrer-when-downgrade">
+        referrerpolicy="no-referrer-when-downgrade"
+        style="border:0; width:100%; height:100%;">
       </iframe>
     `;
 
-    // 3. Mostramos el modal (esto dispara la animación CSS)
+    // 3. Mostramos el modal
     mapModal.classList.remove("hidden");
   };
 
   // Función para cerrar el mapa
   const closeMap = () => {
-    // 1. Ocultamos el modal
     mapModal.classList.add("hidden");
-
-    // 2. Devolvemos el scroll al usuario
     document.body.classList.remove("no-scroll");
 
-    // 3. Limpiamos el iframe después de que termine la animación (600ms)
-    // para que no consuma memoria en segundo plano
     setTimeout(() => {
       mapContainer.innerHTML = "";
     }, 600);
@@ -79,21 +85,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Escuchar clics en todos los botones de mapa
   mapButtons.forEach((button) => {
-    // Prevenimos el comportamiento por defecto de enlaces vacíos
     button.addEventListener("click", (e) => {
       e.preventDefault();
+      // Leemos el enlace específico que pusiste en el HTML (data-map)
       const mapUrl = button.getAttribute("data-map");
-      openMap(mapUrl);
+      if (mapUrl) {
+        openMap(mapUrl);
+      }
     });
   });
 
-  // Escuchar clic en el botón de cerrar
+  // Eventos de cierre
   closeMapBtn.addEventListener("click", closeMap);
-
-  // Detalle Premium: Cerrar el modal si hacen clic afuera (en el overlay oscuro)
   modalOverlay.addEventListener("click", closeMap);
 
-  // Detalle Premium: Cerrar el modal con la tecla ESC
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !mapModal.classList.contains("hidden")) {
       closeMap();
@@ -121,11 +126,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 1. Construir el escenario dinámicamente leyendo el HTML original
   galleryItems.forEach((img, index) => {
-    // Creamos la "carta"
     const card = document.createElement("div");
     card.classList.add("lightbox-3d__card");
 
-    // Clonamos la imagen original
     const imgClone = document.createElement("img");
     imgClone.src = img.src;
     imgClone.alt = img.alt;
@@ -134,13 +137,11 @@ document.addEventListener("DOMContentLoaded", () => {
     track.appendChild(card);
     cards.push(card);
 
-    // Si dan clic en una carta que está a los lados (prev o next), navegamos hacia ella
     card.addEventListener("click", () => {
       if (card.classList.contains("is-prev")) navigate(-1);
       if (card.classList.contains("is-next")) navigate(1);
     });
 
-    // Abrir el visor al dar clic en la galería original
     img.parentElement.addEventListener("click", () => {
       openLightbox(index);
     });
@@ -149,10 +150,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // 2. Función maestra para actualizar las posiciones 3D
   const updateGallery = () => {
     cards.forEach((card, i) => {
-      // Limpiamos los estados anteriores
       card.classList.remove("is-active", "is-prev", "is-next");
 
-      // Calculamos la nueva posición
       if (i === currentIndex) {
         card.classList.add("is-active");
       } else if (i === currentIndex - 1) {
@@ -160,10 +159,8 @@ document.addEventListener("DOMContentLoaded", () => {
       } else if (i === currentIndex + 1) {
         card.classList.add("is-next");
       }
-      // Las demás se quedan sin clase (estado oculto por defecto en el CSS)
     });
 
-    // Ocultar/Mostrar flechas si estamos en los extremos
     btnPrev.style.opacity = currentIndex === 0 ? "0" : "1";
     btnPrev.style.pointerEvents = currentIndex === 0 ? "none" : "auto";
 
@@ -175,7 +172,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // 3. Funciones de Navegación
   const navigate = (direction) => {
     const newIndex = currentIndex + direction;
-    // Validamos que no se salga de los límites
     if (newIndex >= 0 && newIndex < cards.length) {
       currentIndex = newIndex;
       updateGallery();
@@ -194,18 +190,49 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.classList.remove("no-scroll");
   };
 
-  // 4. Asignar Eventos
+  // 4. Asignar Eventos Básicos
   btnPrev.addEventListener("click", () => navigate(-1));
   btnNext.addEventListener("click", () => navigate(1));
   btnClose.addEventListener("click", closeLightbox);
   overlay.addEventListener("click", closeLightbox);
 
-  // Soporte para teclado (Flechas y Escape)
   document.addEventListener("keydown", (e) => {
     if (lightbox3D.classList.contains("hidden")) return;
-
     if (e.key === "ArrowLeft") navigate(-1);
     if (e.key === "ArrowRight") navigate(1);
     if (e.key === "Escape") closeLightbox();
   });
+
+  // 5. [NUEVO] Soporte Táctil Premium (Swipe en Celulares)
+  let touchStartX = 0;
+  let touchEndX = 0;
+
+  // Escuchamos cuando el usuario pone el dedo
+  lightbox3D.addEventListener(
+    "touchstart",
+    (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    },
+    { passive: true },
+  );
+
+  // Escuchamos cuando el usuario quita el dedo y calculamos el movimiento
+  lightbox3D.addEventListener(
+    "touchend",
+    (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    },
+    { passive: true },
+  );
+
+  const handleSwipe = () => {
+    const swipeThreshold = 40; // Sensibilidad del deslizamiento en pixeles
+    if (touchStartX - touchEndX > swipeThreshold) {
+      navigate(1); // Deslizó a la izquierda -> Siguiente foto
+    }
+    if (touchEndX - touchStartX > swipeThreshold) {
+      navigate(-1); // Deslizó a la derecha -> Foto anterior
+    }
+  };
 });

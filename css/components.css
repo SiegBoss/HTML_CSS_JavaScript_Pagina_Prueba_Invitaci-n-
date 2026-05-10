@@ -11,8 +11,8 @@
   justify-content: center;
   align-items: center;
   transition:
-    opacity 1.2s var(--ease-premium),
-    visibility 1.2s;
+    opacity 1.5s var(--ease-premium),
+    visibility 1.5s;
 }
 
 .preloader.hidden {
@@ -20,21 +20,45 @@
   visibility: hidden;
 }
 
+.preloader__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  text-align: center;
+}
+
 .preloader__initials {
   font-family: var(--font-title);
-  font-size: 2.5rem;
+  font-size: 3rem;
   color: var(--accent-gold);
-  letter-spacing: 0.3em;
-  margin-left: 0.3em;
-  /* Compensar letter-spacing */
+  letter-spacing: 0.4em;
+  margin-left: 0.4em; /* Compensación por letter-spacing */
+  font-weight: 300;
 }
 
 .preloader__line {
   width: 0;
   height: 1px;
   background-color: var(--accent-gold);
-  margin-top: 15px;
-  animation: loadLine 1.5s var(--ease-premium) forwards;
+  opacity: 0.5;
+  animation: loadLine 2s var(--ease-premium) forwards;
+}
+
+/* Estilo específico para el botón del preloader */
+.preloader__btn {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s var(--ease-premium);
+  margin-top: 10px;
+  pointer-events: none; /* Bloqueado hasta que termine la línea */
+}
+
+/* Esta clase se activará vía JS cuando la línea de carga termine */
+.preloader__btn.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 /* --- AUDIO CONTROLLER (GLASSMORPHISM) --- */
@@ -250,35 +274,51 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: clamp(80px, 12vw, 110px);
-  height: clamp(80px, 12vw, 110px);
+  /* [MEJORA] Tamaños más responsivos para evitar que se aplasten en celulares */
+  width: clamp(70px, 18vw, 110px);
+  height: clamp(75px, 18vw, 110px);
   background: var(--glass-bg);
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
+
+  /* [MEJORA] Borde superior ligeramente más claro para simular el reflejo del cristal */
   border: 1px solid var(--glass-border);
-  border-radius: 2px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  border-top-color: rgba(255, 255, 255, 0.15);
+  border-left-color: rgba(255, 255, 255, 0.1);
+
+  /* [MEJORA] Curva premium estilo Apple */
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+  transition: transform 0.4s var(--ease-premium);
+}
+
+.countdown__item:hover {
+  transform: translateY(-5px);
 }
 
 .countdown__number {
   font-family: var(--font-title);
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(1.8rem, 5vw, 3rem);
   color: var(--text-light);
   line-height: 1;
   margin-bottom: 8px;
+  /* [MEJORA] Sombra sutil en el texto para que resalte sobre fondos claros */
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
 .countdown__label {
-  font-size: 0.6rem;
+  font-size: clamp(0.55rem, 1.5vw, 0.65rem);
   text-transform: uppercase;
   letter-spacing: 0.2em;
   color: var(--accent-gold);
+  font-weight: 600;
 }
 
 /* Caja de segundos resaltada */
 .accent-box {
-  background: rgba(212, 175, 55, 0.05);
+  background: rgba(212, 175, 55, 0.08);
   border-color: rgba(212, 175, 55, 0.2);
+  border-top-color: rgba(212, 175, 55, 0.4); /* Reflejo dorado */
 }
 
 .accent-box .countdown__number {
@@ -291,13 +331,17 @@
 
 /* --- TARJETAS DE UBICACIÓN --- */
 .location-card {
-  padding: 50px 30px;
+  padding: clamp(40px, 6vw, 50px) clamp(20px, 4vw, 30px);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  border-radius: 4px;
-  /* Las transiciones suaves son clave en diseño premium */
+  border-radius: 12px; /* [MEJORA] Curva premium consistente con toda la web */
+  background: var(
+    --glass-bg
+  ); /* [MEJORA] Le damos presencia con el cristal base */
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   transition:
     transform 0.5s var(--ease-premium),
     box-shadow 0.5s var(--ease-premium),
@@ -306,41 +350,42 @@
 
 .location-card:hover {
   transform: translateY(-10px);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
   background: rgba(255, 255, 255, 0.05);
 }
 
 .location-card__icon-wrapper {
-  margin-bottom: 25px;
+  margin-bottom: 20px;
 }
 
 .location-icon {
-  width: 40px;
-  height: 40px;
+  width: clamp(35px, 5vw, 40px);
+  height: clamp(35px, 5vw, 40px);
   color: var(--accent-gold);
 }
 
 .location-card__title {
   font-family: var(--font-title);
-  font-size: 2rem;
+  font-size: clamp(1.6rem, 4vw, 2rem);
   font-weight: 300;
   color: var(--text-light);
   margin-bottom: 15px;
 }
 
 .location-card__time {
-  font-size: 0.9rem;
+  font-size: clamp(0.8rem, 2vw, 0.9rem);
   letter-spacing: 0.2em;
   color: var(--accent-gold);
-  margin-bottom: 20px;
+  margin-bottom: 15px;
 }
 
 .location-card__address {
-  font-size: 0.95rem;
+  font-size: clamp(0.9rem, 2vw, 0.95rem);
   line-height: 1.8;
   color: var(--text-light);
-  margin-bottom: 35px;
+  margin-bottom: 30px;
   font-weight: 300;
+  flex-grow: 1; /* [MEJORA CRÍTICA] Si una dirección es más larga que otra, esto empuja ambos botones al fondo para que queden alineados a la misma altura */
 }
 
 .address-detail {
@@ -354,21 +399,22 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 12px 28px;
+  padding: clamp(12px, 3vw, 15px) clamp(24px, 5vw, 32px);
   background: transparent;
   border: 1px solid var(--accent-gold);
   color: var(--text-light);
   text-decoration: none;
-  font-size: 0.75rem;
+  font-size: clamp(0.7rem, 2vw, 0.75rem);
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  border-radius: 2px;
+  border-radius: 100px; /* [MEJORA] Forma de píldora redondeada. Súper elegante y amigable en móviles. */
   cursor: pointer;
   overflow: hidden;
   position: relative;
   transition:
     color 0.4s var(--ease-premium),
-    border-color 0.4s;
+    border-color 0.4s,
+    transform 0.4s;
   z-index: 1;
 }
 
@@ -394,7 +440,9 @@
 
 .btn-premium:hover {
   color: var(--bg-dark);
-  /* El texto cambia a oscuro al rellenarse el botón */
+  transform: translateY(
+    -2px
+  ); /* [MEJORA] Pequeño salto hacia arriba al tocar o pasar el mouse */
 }
 
 /* Iconos dentro de botones */
@@ -553,36 +601,37 @@
 
 .gallery-item {
   position: relative;
-  border-radius: 8px; /* Bordes ligeramente más redondeados y modernos */
+  border-radius: 12px; /* [MEJORA] Curva coincidente con el resto del diseño */
   overflow: hidden;
   cursor: pointer;
   background-color: var(--bg-dark);
-  /* Esta transición hace que la sombra y el z-index sean suaves */
+  border: 1px solid rgba(255, 255, 255, 0.05); /* [MEJORA] Marco sutil para separar del fondo oscuro */
+  /* [MEJORA] Sombra base para dar profundidad natural en celulares */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
   transition:
     box-shadow 0.5s var(--ease-premium),
     transform 0.5s var(--ease-premium);
 }
 
-/* La imagen base tiene un filtro cinemático */
 .gallery-item img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.02); /* Evita bordes blancos extraños al escalar */
+  transform: scale(1.02);
   transition:
     transform 1.2s var(--ease-premium),
     filter 0.8s ease;
-  filter: grayscale(30%) brightness(0.85); /* Tono misterioso/elegante por defecto */
+  /* [MEJORA] Reducimos el filtro gris por defecto para que en celular se vea más vivo y premium */
+  filter: grayscale(15%) brightness(0.9);
 }
 
-/* La capa oscura que usaremos para el truco de enfoque */
 .item-overlay {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.5);
   opacity: 0;
   transition: opacity 0.5s var(--ease-premium);
   pointer-events: none;
@@ -593,26 +642,28 @@
 /* LA MAGIA DEL "HOVER GROUP" (EFECTO FOCUS)      */
 /* ============================================== */
 
-/* 1. Cuando el mouse entra a la galería, TODAS las fotos se oscurecen */
-.gallery__container:hover .item-overlay {
-  opacity: 1;
+/* [CRÍTICO] Solo aplicamos los efectos de oscurecer/iluminar en dispositivos que tienen mouse (PC). 
+   En celulares, las fotos mantienen su luz para que el "tap" abra el visor 3D directamente. */
+@media (hover: hover) {
+  .gallery__container:hover .item-overlay {
+    opacity: 1;
+  }
+
+  .gallery__container:hover .gallery-item:hover .item-overlay {
+    opacity: 0;
+  }
+
+  .gallery-item:hover {
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    z-index: 10;
+  }
+
+  .gallery-item:hover img {
+    transform: scale(1.1);
+    filter: grayscale(0%) brightness(1.05);
+  }
 }
 
-/* 2. EXCEPTO la foto que estás tocando. Esa se ilumina. */
-.gallery__container:hover .gallery-item:hover .item-overlay {
-  opacity: 0;
-}
-
-/* 3. Animación de la foto protagonista */
-.gallery-item:hover {
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-  z-index: 10; /* La traemos al frente */
-}
-
-.gallery-item:hover img {
-  transform: scale(1.1); /* Zoom lento y elegante */
-  filter: grayscale(0%) brightness(1.05); /* Revela el color real y le da un extra de luz */
-}
 /* ============================================== */
 /* BLOQUE 5: COMPONENTES ITINERARIO Y FORMULARIO  */
 /* ============================================== */
@@ -628,6 +679,21 @@
   background: var(--accent-gold);
   box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
   z-index: 2;
+  /* [MEJORA] Animación de latido sutil para dar vida al itinerario */
+  animation: pulseGlow 2.5s infinite alternate var(--ease-premium);
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow:
+      0 0 10px rgba(212, 175, 55, 0.4),
+      0 0 0 0 rgba(212, 175, 55, 0.2);
+  }
+  100% {
+    box-shadow:
+      0 0 20px rgba(212, 175, 55, 0.8),
+      0 0 0 8px rgba(212, 175, 55, 0);
+  }
 }
 
 @media (min-width: 768px) {
@@ -642,46 +708,55 @@
 }
 
 .timeline__content {
-  padding: 30px;
-  border-radius: 4px;
+  padding: clamp(25px, 4vw, 35px);
+  border-radius: 12px; /* [MEJORA] Curvas premium consistentes */
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
   transition:
     transform 0.4s var(--ease-premium),
-    background 0.4s;
+    background 0.4s,
+    box-shadow 0.4s;
 }
 
 .timeline__content:hover {
   transform: translateY(-5px);
   background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
 }
 
 .timeline__time {
   font-family: var(--font-title);
-  font-size: 1.5rem;
+  font-size: clamp(1.3rem, 3vw, 1.6rem);
   color: var(--accent-gold);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
+  letter-spacing: 0.05em;
 }
 
 .timeline__title {
-  font-size: 1.1rem;
+  font-size: clamp(1rem, 2vw, 1.15rem);
   font-weight: 600;
   margin-bottom: 8px;
   color: var(--text-light);
 }
 
 .timeline__desc {
-  font-size: 0.9rem;
+  font-size: clamp(0.85rem, 1.5vw, 0.95rem);
   color: rgba(244, 244, 244, 0.6);
+  line-height: 1.6;
 }
 
 /* --- NUEVO: TARJETAS DE TURISMO Y HOSPEDAJE --- */
 .tourism-card {
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: 12px; /* [MEJORA] Curvas premium */
   transition:
     transform 0.6s var(--ease-premium),
     box-shadow 0.6s;
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column; /* [MEJORA] Flexbox para poder empujar el botón al fondo */
 }
 
 .tourism-card:hover {
@@ -692,7 +767,7 @@
 
 .tourism-card__img-wrapper {
   width: 100%;
-  height: 250px;
+  height: clamp(200px, 30vh, 250px); /* [MEJORA] Altura fluida */
   overflow: hidden;
 }
 
@@ -710,64 +785,77 @@
 }
 
 .tourism-card__content {
-  padding: 35px;
+  padding: clamp(25px, 5vw, 35px);
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; /* Ocupa el espacio restante de la tarjeta */
 }
 
 .tourism-card__title {
   font-family: var(--font-title);
-  font-size: 1.8rem;
+  font-size: clamp(1.5rem, 3vw, 1.8rem);
   color: var(--text-light);
   margin-bottom: 15px;
 }
 
 .tourism-card__desc {
-  font-size: 0.9rem;
+  font-size: clamp(0.85rem, 2vw, 0.9rem);
   line-height: 1.8;
   color: rgba(244, 244, 244, 0.6);
   margin-bottom: 30px;
+  flex-grow: 1; /* [MEJORA] Empuja el botón siempre hacia abajo */
 }
 
 .btn-full {
   width: 100%;
 }
 
-/* Limpieza: Se eliminan las clases .lodging__title, .lodging__text y .lodging__buttons que ya no se usan */
-
 /* --- FORMULARIO PREMIUM --- */
 .rsvp__instruction {
-  font-size: 0.9rem;
+  font-size: clamp(0.9rem, 2vw, 1rem);
   color: rgba(244, 244, 244, 0.6);
-  margin-bottom: 40px;
+  margin-bottom: clamp(30px, 5vw, 50px);
 }
 
 .rsvp__form {
-  padding: 50px 40px;
-  border-radius: 4px;
+  padding: clamp(30px, 5vw, 50px) clamp(20px, 4vw, 40px);
+  border-radius: 12px; /* Curva premium coincidente con el reloj */
   text-align: left;
+  /* Añadimos un borde y sombra muy sutiles para enmarcarlo y darle profundidad */
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
 }
 
 .form-group {
   position: relative;
-  margin-bottom: 35px;
+  margin-bottom: clamp(30px, 5vw, 40px);
 }
 
 /* Estilo de inputs transparentes con borde inferior */
 .form-input {
   width: 100%;
-  padding: 10px 0;
+  padding: 12px 10px 12px 0; /* Más área táctil para los dedos */
   background: transparent;
   border: none;
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
   color: var(--text-light);
   font-family: var(--font-body);
-  font-size: 1rem;
-  transition: border-color 0.3s var(--ease-premium);
+  font-size: 16px; /* [CRÍTICO] 16px exactos evitan que los iPhone hagan un zoom molesto al escribir */
+  transition: all 0.3s var(--ease-premium);
+  border-radius: 0; /* Previene estilos redondeados nativos feos en iOS */
+  -webkit-appearance: none;
 }
 
 .form-input:focus {
   outline: none;
   border-bottom-color: var(--accent-gold);
+  background: rgba(
+    255,
+    255,
+    255,
+    0.02
+  ); /* Destello sutil de fondo al escribir */
 }
 
 /* Esconder el placeholder real para usar la Label flotante */
@@ -779,6 +867,17 @@
 select.form-input {
   color: rgba(244, 244, 244, 0.5);
   cursor: pointer;
+  /* Flecha personalizada premium color oro */
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23d4af37%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px top 50%;
+  background-size: 12px auto;
+  padding-right: 30px;
+}
+
+select.form-input:focus,
+select.form-input:valid {
+  color: var(--text-light); /* Se ilumina cuando eligen una opción */
 }
 
 select.form-input option {
@@ -789,9 +888,9 @@ select.form-input option {
 /* Floating Label Animation */
 .form-label {
   position: absolute;
-  top: 10px;
+  top: 12px;
   left: 0;
-  font-size: 1rem;
+  font-size: 16px;
   color: rgba(244, 244, 244, 0.5);
   pointer-events: none;
   transition: all 0.3s var(--ease-premium);
@@ -800,7 +899,7 @@ select.form-input option {
 /* Cuando el input está en focus o NO está vacío, la etiqueta sube */
 .form-input:focus ~ .form-label,
 .form-input:not(:placeholder-shown) ~ .form-label {
-  top: -15px;
+  top: -20px;
   font-size: 0.75rem;
   color: var(--accent-gold);
   letter-spacing: 0.1em;
@@ -809,12 +908,14 @@ select.form-input option {
 
 .textarea {
   resize: none;
+  min-height: 100px; /* Área digna para escribir recados largos en móvil */
 }
 
 .btn-submit {
   width: 100%;
   margin-top: 10px;
-  padding: 18px;
+  padding: clamp(15px, 3vw, 20px);
+  border-radius: 8px; /* Botón ligeramente más curvo para mayor amigabilidad táctil */
 }
 
 /* --- ESTADOS DEL MODAL QR --- */
@@ -896,17 +997,19 @@ select.form-input option {
 .gifts__text {
   max-width: 600px;
   margin: 0 auto;
-  font-size: 0.95rem;
+  font-size: clamp(0.9rem, 2vw, 0.95rem);
   line-height: 1.8;
   color: rgba(244, 244, 244, 0.7);
 }
 
 .gift-card {
-  padding: 50px 30px;
-  border-radius: 4px;
+  padding: clamp(35px, 5vw, 50px) clamp(20px, 4vw, 30px);
+  border-radius: 12px; /* [MEJORA] Curva premium */
   display: flex;
   flex-direction: column;
   align-items: center;
+  background: var(--glass-bg); /* [MEJORA] Aseguramos el cristal */
+  border: 1px solid var(--glass-border);
   transition:
     transform 0.5s var(--ease-premium),
     box-shadow 0.5s,
@@ -920,25 +1023,24 @@ select.form-input option {
 }
 
 .gift-card__icon {
-  width: 45px;
-  height: 45px;
+  width: clamp(35px, 5vw, 45px);
+  height: clamp(35px, 5vw, 45px);
   color: var(--accent-gold);
   margin-bottom: 25px;
 }
 
 .gift-card__title {
   font-family: var(--font-title);
-  font-size: 1.8rem;
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
   color: var(--text-light);
   margin-bottom: 10px;
 }
 
 .gift-card__desc {
-  font-size: 0.85rem;
+  font-size: clamp(0.8rem, 1.5vw, 0.85rem);
   color: rgba(244, 244, 244, 0.5);
   margin-bottom: 30px;
-  flex-grow: 1;
-  /* Empuja el botón siempre hacia abajo */
+  flex-grow: 1; /* [MEJORA] Empuja el botón siempre hacia abajo */
 }
 
 .btn-gift {
