@@ -1,0 +1,104 @@
+/* Carga de línea del preloader */
+@keyframes loadLine {
+  0% {
+    width: 0;
+  }
+
+  100% {
+    width: 100%;
+  }
+}
+
+/* Bucle visual del scroll */
+@keyframes scrollDown {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+/* Clases de aparición suave (Fade Up) */
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  /* La animación se disparará vía JS, pero dejamos el estado inicial listo */
+}
+
+/* Estado activo para el JS */
+.fade-up.is-visible {
+  animation: fadeUpAnim 1.2s var(--ease-premium) forwards;
+}
+
+/* Si queremos que entren solos en la portada sin esperar al scroll */
+.hero__content .fade-up {
+  animation: fadeUpAnim 1.2s var(--ease-premium) forwards;
+  /* Pausamos la animación hasta que el preloader desaparezca vía JS */
+  animation-play-state: paused;
+}
+
+.hero__content.play-animations .fade-up {
+  animation-play-state: running;
+}
+
+/* Retrasos escalonados para efecto cascada */
+.delay-1 {
+  animation-delay: 0.3s;
+}
+
+.delay-2 {
+  animation-delay: 0.5s;
+}
+
+.delay-3 {
+  animation-delay: 0.7s;
+}
+
+.delay-4 {
+  animation-delay: 1s;
+}
+
+@keyframes fadeUpAnim {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================== */
+/* BLOQUE 4: ANIMACIONES MÚSICA                   */
+/* ============================================== */
+
+/* Giro suave tipo disco de vinilo */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Salto de las barras del ecualizador visual */
+@keyframes bounceBar {
+  0% {
+    transform: scaleY(0.3);
+  }
+
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+/* ============================================== */
+/* BLOQUE 5: ANIMACIONES (SPINNER)                */
+/* ============================================== */
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,1204 @@
+/* --- PRELOADER --- */
+.preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg-dark);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition:
+    opacity 1.2s var(--ease-premium),
+    visibility 1.2s;
+}
+
+.preloader.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.preloader__initials {
+  font-family: var(--font-title);
+  font-size: 2.5rem;
+  color: var(--accent-gold);
+  letter-spacing: 0.3em;
+  margin-left: 0.3em;
+  /* Compensar letter-spacing */
+}
+
+.preloader__line {
+  width: 0;
+  height: 1px;
+  background-color: var(--accent-gold);
+  margin-top: 15px;
+  animation: loadLine 1.5s var(--ease-premium) forwards;
+}
+
+/* --- AUDIO CONTROLLER (GLASSMORPHISM) --- */
+.audio-controller {
+  position: fixed;
+  bottom: 40px;
+  left: 40px;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  color: var(--text-light);
+  cursor: pointer;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition:
+    transform 0.4s var(--ease-premium),
+    background 0.4s;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.audio-controller:hover {
+  transform: scale(1.05);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.audio-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.audio-icon.hidden {
+  display: none;
+}
+
+/* --- TEXTOS HERO --- */
+.hero__pre-title {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4em;
+  margin-bottom: 2rem;
+  color: rgba(244, 244, 244, 0.7);
+}
+
+.hero__title {
+  font-family: var(--font-title);
+  font-size: clamp(4rem, 12vw, 8rem);
+  /* Texto fluido escalable */
+  font-weight: 300;
+  line-height: 0.9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.hero__title .ampersand {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  color: var(--accent-gold);
+  font-style: italic;
+  margin: 10px 0;
+}
+
+.hero__quote {
+  font-family: var(--font-title);
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
+  font-style: italic;
+  color: var(--text-light);
+  margin-bottom: 3rem;
+  opacity: 0.9;
+}
+
+.hero__date {
+  font-size: 0.85rem;
+  letter-spacing: 0.5em;
+  padding: 18px 40px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border-radius: 2px;
+}
+
+/* --- SCROLL INDICATOR --- */
+.hero__scroll-indicator {
+  position: absolute;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  z-index: 10;
+}
+
+.scroll-text {
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: rgba(244, 244, 244, 0.5);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 50px;
+  background: rgba(244, 244, 244, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-line::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: var(--accent-gold);
+  animation: scrollDown 2s infinite var(--ease-premium);
+}
+
+/* ============================================== */
+/* BLOQUE 2: COMPONENTES HISTORIA Y CONTADOR      */
+/* ============================================== */
+
+/* --- TÍTULOS DE SECCIÓN (Reutilizables en toda la web) --- */
+.section-subtitle {
+  display: block;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4em;
+  color: rgba(244, 244, 244, 0.5);
+  margin-bottom: 15px;
+}
+
+.section-title {
+  font-family: var(--font-title);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 300;
+  color: var(--text-light);
+  line-height: 1.1;
+}
+
+.title-separator {
+  width: 60px;
+  height: 1px;
+  background-color: var(--accent-gold);
+  margin: 25px 0 35px;
+}
+
+/* Centrar el separador automáticamente si el contenedor está centrado */
+.countdown__content .title-separator {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* --- ESTILOS DE HISTORIA --- */
+.story__image-wrapper {
+  position: relative;
+  padding: 20px;
+}
+
+/* Marco fotográfico desfasado estilo premium */
+.story__image-frame {
+  position: relative;
+  z-index: 2;
+}
+
+.story__image-frame::after {
+  content: "";
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--accent-gold);
+  z-index: -1;
+  opacity: 0.5;
+  transition: transform 0.5s var(--ease-premium);
+}
+
+.story__image-wrapper:hover .story__image-frame::after {
+  transform: translate(-10px, -10px);
+}
+
+.story__image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3/4;
+  /* Proporción de retrato elegante */
+  object-fit: cover;
+  filter: grayscale(30%) contrast(110%);
+  /* Toque dramático */
+}
+
+.story__paragraph {
+  font-size: 1rem;
+  line-height: 1.9;
+  color: rgba(244, 244, 244, 0.75);
+  margin-bottom: 25px;
+  font-weight: 300;
+}
+
+/* --- ESTILOS DEL CONTADOR --- */
+.countdown__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: clamp(80px, 12vw, 110px);
+  height: clamp(80px, 12vw, 110px);
+  background: var(--glass-bg);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--glass-border);
+  border-radius: 2px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.countdown__number {
+  font-family: var(--font-title);
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--text-light);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.countdown__label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--accent-gold);
+}
+
+/* Caja de segundos resaltada */
+.accent-box {
+  background: rgba(212, 175, 55, 0.05);
+  border-color: rgba(212, 175, 55, 0.2);
+}
+
+.accent-box .countdown__number {
+  color: var(--accent-gold);
+}
+
+/* ============================================== */
+/* BLOQUE 3: COMPONENTES UBICACIÓN Y BOTONES      */
+/* ============================================== */
+
+/* --- TARJETAS DE UBICACIÓN --- */
+.location-card {
+  padding: 50px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-radius: 4px;
+  /* Las transiciones suaves son clave en diseño premium */
+  transition:
+    transform 0.5s var(--ease-premium),
+    box-shadow 0.5s var(--ease-premium),
+    background 0.5s;
+}
+
+.location-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.location-card__icon-wrapper {
+  margin-bottom: 25px;
+}
+
+.location-icon {
+  width: 40px;
+  height: 40px;
+  color: var(--accent-gold);
+}
+
+.location-card__title {
+  font-family: var(--font-title);
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--text-light);
+  margin-bottom: 15px;
+}
+
+.location-card__time {
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  color: var(--accent-gold);
+  margin-bottom: 20px;
+}
+
+.location-card__address {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--text-light);
+  margin-bottom: 35px;
+  font-weight: 300;
+}
+
+.address-detail {
+  color: rgba(244, 244, 244, 0.5);
+  font-size: 0.85rem;
+}
+
+/* --- BOTONES PREMIUM (Estilo Apple / Minimalista) --- */
+.btn-premium {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 28px;
+  background: transparent;
+  border: 1px solid var(--accent-gold);
+  color: var(--text-light);
+  text-decoration: none;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  border-radius: 2px;
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+  transition:
+    color 0.4s var(--ease-premium),
+    border-color 0.4s;
+  z-index: 1;
+}
+
+/* Efecto Hover "Sweep" (Relleno de fondo fluido) */
+.btn-premium::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--accent-gold);
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s var(--ease-premium);
+}
+
+.btn-premium:hover::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.btn-premium:hover {
+  color: var(--bg-dark);
+  /* El texto cambia a oscuro al rellenarse el botón */
+}
+
+/* Iconos dentro de botones */
+.btn-premium svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.4s var(--ease-premium);
+}
+
+.btn-premium:hover svg {
+  transform: scale(1.1);
+}
+
+/* --- CÓDIGO DE VESTIMENTA --- */
+.dress-code__icon svg {
+  width: 35px;
+  height: 35px;
+  color: var(--text-light);
+  opacity: 0.8;
+  margin-bottom: 20px;
+}
+
+.dress-code__title {
+  font-family: var(--font-title);
+  font-size: 1.8rem;
+  font-weight: 300;
+  margin-bottom: 15px;
+}
+
+.dress-code__tag {
+  display: inline-block;
+  padding: 8px 20px;
+  background: var(--accent-gold);
+  color: var(--bg-dark);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.dress-code__note {
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: rgba(244, 244, 244, 0.6);
+  font-style: italic;
+}
+
+/* ============================================== */
+/* BLOQUE 4: COMPONENTES MÚSICA Y GALERÍA         */
+/* ============================================== */
+
+/* --- REPRODUCTOR SPOTIFY (SIMULADO) --- */
+.spotify-player {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px;
+  border-radius: 100px;
+  margin-top: 40px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--glass-border);
+  transition: transform 0.4s var(--ease-premium);
+}
+
+.spotify-player:hover {
+  transform: scale(1.02);
+}
+
+.spotify-player__cover {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  animation: spinSlow 10s linear infinite;
+}
+
+.spotify-player__info {
+  flex-grow: 1;
+  text-align: left;
+  padding: 0 20px;
+}
+
+.spotify-player__song {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-light);
+  margin-bottom: 4px;
+}
+
+.spotify-player__artist {
+  font-size: 0.75rem;
+  color: rgba(244, 244, 244, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.spotify-player__icon {
+  width: 30px;
+  height: 30px;
+  color: #1db954;
+  margin-right: 15px;
+  opacity: 0.8;
+}
+
+.spotify-player__visualizer {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 20px;
+  margin-right: 20px;
+}
+
+.spotify-player__visualizer .bar {
+  width: 3px;
+  background-color: var(--accent-gold);
+  border-radius: 3px;
+  animation: bounceBar 1s ease-in-out infinite alternate;
+}
+
+/* --- NUEVO: FORMULARIO PEDIR CANCIONES --- */
+.song-request {
+  margin-top: 30px;
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.song-request__title {
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  color: var(--accent-gold);
+  margin-bottom: 10px;
+}
+
+.song-request__desc {
+  font-size: 0.85rem;
+  color: rgba(244, 244, 244, 0.6);
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.song-request__form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.btn-song {
+  width: 100%;
+}
+
+/* ============================================== */
+/* ITEMS DE LA GALERÍA PREMIUM (MOMENTOS)         */
+/* ============================================== */
+
+.gallery-item {
+  position: relative;
+  border-radius: 8px; /* Bordes ligeramente más redondeados y modernos */
+  overflow: hidden;
+  cursor: pointer;
+  background-color: var(--bg-dark);
+  /* Esta transición hace que la sombra y el z-index sean suaves */
+  transition:
+    box-shadow 0.5s var(--ease-premium),
+    transform 0.5s var(--ease-premium);
+}
+
+/* La imagen base tiene un filtro cinemático */
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.02); /* Evita bordes blancos extraños al escalar */
+  transition:
+    transform 1.2s var(--ease-premium),
+    filter 0.8s ease;
+  filter: grayscale(30%) brightness(0.85); /* Tono misterioso/elegante por defecto */
+}
+
+/* La capa oscura que usaremos para el truco de enfoque */
+.item-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-premium);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ============================================== */
+/* LA MAGIA DEL "HOVER GROUP" (EFECTO FOCUS)      */
+/* ============================================== */
+
+/* 1. Cuando el mouse entra a la galería, TODAS las fotos se oscurecen */
+.gallery__container:hover .item-overlay {
+  opacity: 1;
+}
+
+/* 2. EXCEPTO la foto que estás tocando. Esa se ilumina. */
+.gallery__container:hover .gallery-item:hover .item-overlay {
+  opacity: 0;
+}
+
+/* 3. Animación de la foto protagonista */
+.gallery-item:hover {
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  z-index: 10; /* La traemos al frente */
+}
+
+.gallery-item:hover img {
+  transform: scale(1.1); /* Zoom lento y elegante */
+  filter: grayscale(0%) brightness(1.05); /* Revela el color real y le da un extra de luz */
+}
+/* ============================================== */
+/* BLOQUE 5: COMPONENTES ITINERARIO Y FORMULARIO  */
+/* ============================================== */
+
+/* --- DETALLES ITINERARIO --- */
+.timeline__dot {
+  position: absolute;
+  top: 20px;
+  left: 14px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+  z-index: 2;
+}
+
+@media (min-width: 768px) {
+  .timeline__item.left .timeline__dot {
+    left: auto;
+    right: -7px;
+  }
+
+  .timeline__item.right .timeline__dot {
+    left: -7px;
+  }
+}
+
+.timeline__content {
+  padding: 30px;
+  border-radius: 4px;
+  transition:
+    transform 0.4s var(--ease-premium),
+    background 0.4s;
+}
+
+.timeline__content:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.timeline__time {
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  color: var(--accent-gold);
+  margin-bottom: 10px;
+}
+
+.timeline__title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-light);
+}
+
+.timeline__desc {
+  font-size: 0.9rem;
+  color: rgba(244, 244, 244, 0.6);
+}
+
+/* --- NUEVO: TARJETAS DE TURISMO Y HOSPEDAJE --- */
+.tourism-card {
+  overflow: hidden;
+  border-radius: 4px;
+  transition:
+    transform 0.6s var(--ease-premium),
+    box-shadow 0.6s;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+}
+
+.tourism-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tourism-card__img-wrapper {
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+}
+
+.tourism-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-premium);
+  filter: brightness(0.7) grayscale(20%);
+}
+
+.tourism-card:hover .tourism-card__img {
+  transform: scale(1.1);
+  filter: brightness(1) grayscale(0%);
+}
+
+.tourism-card__content {
+  padding: 35px;
+  text-align: center;
+}
+
+.tourism-card__title {
+  font-family: var(--font-title);
+  font-size: 1.8rem;
+  color: var(--text-light);
+  margin-bottom: 15px;
+}
+
+.tourism-card__desc {
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: rgba(244, 244, 244, 0.6);
+  margin-bottom: 30px;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* Limpieza: Se eliminan las clases .lodging__title, .lodging__text y .lodging__buttons que ya no se usan */
+
+/* --- FORMULARIO PREMIUM --- */
+.rsvp__instruction {
+  font-size: 0.9rem;
+  color: rgba(244, 244, 244, 0.6);
+  margin-bottom: 40px;
+}
+
+.rsvp__form {
+  padding: 50px 40px;
+  border-radius: 4px;
+  text-align: left;
+}
+
+.form-group {
+  position: relative;
+  margin-bottom: 35px;
+}
+
+/* Estilo de inputs transparentes con borde inferior */
+.form-input {
+  width: 100%;
+  padding: 10px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-light);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: border-color 0.3s var(--ease-premium);
+}
+
+.form-input:focus {
+  outline: none;
+  border-bottom-color: var(--accent-gold);
+}
+
+/* Esconder el placeholder real para usar la Label flotante */
+.form-input::placeholder {
+  color: transparent;
+}
+
+/* Selectores nativos (para evitar estilos por defecto del OS) */
+select.form-input {
+  color: rgba(244, 244, 244, 0.5);
+  cursor: pointer;
+}
+
+select.form-input option {
+  background: var(--bg-dark);
+  color: var(--text-light);
+}
+
+/* Floating Label Animation */
+.form-label {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  font-size: 1rem;
+  color: rgba(244, 244, 244, 0.5);
+  pointer-events: none;
+  transition: all 0.3s var(--ease-premium);
+}
+
+/* Cuando el input está en focus o NO está vacío, la etiqueta sube */
+.form-input:focus ~ .form-label,
+.form-input:not(:placeholder-shown) ~ .form-label {
+  top: -15px;
+  font-size: 0.75rem;
+  color: var(--accent-gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.textarea {
+  resize: none;
+}
+
+.btn-submit {
+  width: 100%;
+  margin-top: 10px;
+  padding: 18px;
+}
+
+/* --- ESTADOS DEL MODAL QR --- */
+.qr-state {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-premium);
+}
+
+.qr-state.active {
+  display: flex;
+  opacity: 1;
+}
+
+/* Spinner de carga elegante */
+/* Spinner de carga elegante con efecto de pulso */
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 2px solid rgba(212, 175, 55, 0.1);
+  border-top-color: var(--accent-gold);
+  border-radius: 50%;
+  animation: spin 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+  margin-bottom: 25px;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+}
+
+.qr-title {
+  font-family: var(--font-title);
+  font-size: 2rem;
+  color: var(--accent-gold);
+  margin-bottom: 10px;
+}
+
+.qr-subtitle {
+  font-size: 0.85rem;
+  color: rgba(244, 244, 244, 0.6);
+  margin-bottom: 30px;
+}
+
+.qr-code-wrapper {
+  background: #fff;
+  padding: 15px;
+  border-radius: 4px;
+  margin-bottom: 30px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.qr-details {
+  width: 100%;
+  text-align: left;
+  margin-bottom: 30px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.qr-details p {
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  color: rgba(244, 244, 244, 0.8);
+}
+
+.qr-details strong {
+  color: var(--accent-gold);
+  font-weight: normal;
+}
+
+.btn-close {
+  width: 100%;
+}
+
+/* ============================================== */
+/* BLOQUE 6: COMPONENTES REGALOS Y CIERRE         */
+/* ============================================== */
+
+/* --- TEXTOS Y TARJETAS DE REGALOS --- */
+.gifts__text {
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: rgba(244, 244, 244, 0.7);
+}
+
+.gift-card {
+  padding: 50px 30px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition:
+    transform 0.5s var(--ease-premium),
+    box-shadow 0.5s,
+    background 0.5s;
+}
+
+.gift-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.gift-card__icon {
+  width: 45px;
+  height: 45px;
+  color: var(--accent-gold);
+  margin-bottom: 25px;
+}
+
+.gift-card__title {
+  font-family: var(--font-title);
+  font-size: 1.8rem;
+  color: var(--text-light);
+  margin-bottom: 10px;
+}
+
+.gift-card__desc {
+  font-size: 0.85rem;
+  color: rgba(244, 244, 244, 0.5);
+  margin-bottom: 30px;
+  flex-grow: 1;
+  /* Empuja el botón siempre hacia abajo */
+}
+
+.btn-gift {
+  width: 100%;
+}
+
+/* --- ELEMENTOS DEL CIERRE --- */
+.hashtag-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 35px;
+  border-radius: 100px;
+  /* Forma de píldora */
+  margin: 40px 0 60px;
+  border: 1px solid var(--glass-border);
+}
+
+.instagram-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--text-light);
+}
+
+.hashtag__text {
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+  color: var(--text-light);
+  font-weight: 300;
+}
+
+.closing__thankyou {
+  font-family: var(--font-title);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-style: italic;
+  color: var(--accent-gold);
+  margin-bottom: 30px;
+  opacity: 0.9;
+}
+
+.closing__names {
+  font-family: var(--font-title);
+  font-size: 3rem;
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.closing__names .ampersand {
+  font-size: 2.5rem;
+  color: var(--accent-gold);
+  font-style: italic;
+}
+
+/* --- FIRMA DEL DESARROLLADOR --- */
+.developer-signature {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(244, 244, 244, 0.3);
+  width: 100%;
+  text-align: center;
+  z-index: 10;
+}
+
+/* ============================================== */
+/* MODAL DE MAPA (COMPONENTES)                    */
+/* ============================================== */
+
+.map-modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+  background: rgba(
+    10,
+    10,
+    10,
+    0.4
+  ); /* Fondo ligeramente más oscuro para la cabecera */
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.map-modal__title {
+  font-family: var(--font-title);
+  font-size: 1.8rem;
+  color: var(--accent-gold);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+
+.map-modal__close {
+  background: transparent;
+  border: none;
+  color: var(--text-light);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-premium);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.map-modal__close svg {
+  width: 20px;
+  height: 20px;
+}
+
+.map-modal__close:hover {
+  background: var(--accent-gold);
+  color: var(--bg-dark);
+  transform: rotate(
+    90deg
+  ); /* Un pequeño detalle de micro-interacción premium */
+}
+
+.map-modal__body {
+  flex-grow: 1; /* Toma todo el espacio restante */
+  width: 100%;
+  position: relative;
+  background: #000; /* Por si tarda en cargar el mapa, que no se vea blanco */
+}
+
+.map-container {
+  width: 100%;
+  height: 100%;
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  filter: invert(90%) hue-rotate(180deg) contrast(110%); /* Truco premium: oscurece el mapa de Google para que haga match con el diseño dark */
+}
+
+/* ============================================== */
+/* LIGHTBOX 3D (COMPONENTES) - FÍSICA Y ESTADOS  */
+/* ============================================== */
+
+/* Botón de cerrar premium */
+.lightbox-3d__close {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  color: var(--text-light);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 20;
+  transition: all 0.4s var(--ease-premium);
+}
+
+.lightbox-3d__close:hover {
+  background: var(--accent-gold);
+  color: var(--bg-dark);
+  transform: rotate(90deg) scale(1.1);
+  border-color: var(--accent-gold);
+}
+
+/* LA "CARTA" (Cada foto dentro del escenario)
+  Todas las cartas están apiladas en el centro por defecto, invisibles.
+*/
+.lightbox-3d__card {
+  position: absolute;
+  width: auto;
+  max-width: 80%;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  /* Esta transición hace que el movimiento entre estados sea como mantequilla */
+  transition:
+    transform 0.8s var(--ease-premium),
+    opacity 0.8s var(--ease-premium),
+    z-index 0s; /* El z-index no se anima para evitar parpadeos */
+
+  /* Estado por defecto (Oculto al fondo) */
+  opacity: 0;
+  transform: translateX(0) scale(0.6) translateZ(-300px);
+  z-index: 1;
+  pointer-events: none; /* No se pueden tocar si están ocultas */
+}
+
+.lightbox-3d__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* Ligero oscurecimiento a todas por defecto */
+  filter: brightness(0.5);
+  transition: filter 0.8s var(--ease-premium);
+}
+
+/* --- ESTADO 1: LA FOTO PROTAGONISTA (CENTRO) --- */
+.lightbox-3d__card.is-active {
+  opacity: 1;
+  /* Al centro, tamaño normal, y hasta adelante en Z */
+  transform: translateX(0) scale(1) translateZ(0);
+  z-index: 10;
+  pointer-events: auto; /* Esta sí se puede tocar o arrastrar a futuro */
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+}
+
+.lightbox-3d__card.is-active img {
+  filter: brightness(1); /* 100% de luz */
+}
+
+/* --- ESTADO 2: LA FOTO ANTERIOR (IZQUIERDA) --- */
+.lightbox-3d__card.is-prev {
+  opacity: 0.6;
+  /* Desplazada a la izquierda, más pequeña, y un poco hacia atrás en Z */
+  transform: translateX(-55%) scale(0.8) translateZ(-100px);
+  z-index: 5;
+  pointer-events: auto; /* Se puede dar clic para traerla al frente */
+  cursor: pointer;
+}
+
+.lightbox-3d__card.is-prev:hover {
+  opacity: 0.8;
+}
+
+/* --- ESTADO 3: LA FOTO SIGUIENTE (DERECHA) --- */
+.lightbox-3d__card.is-next {
+  opacity: 0.6;
+  /* Desplazada a la derecha, más pequeña, y hacia atrás en Z */
+  transform: translateX(55%) scale(0.8) translateZ(-100px);
+  z-index: 5;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.lightbox-3d__card.is-next:hover {
+  opacity: 0.8;
+}
+
+/* Ajustes para móviles */
+@media (max-width: 768px) {
+  .lightbox-3d__card.is-prev {
+    transform: translateX(-40%) scale(0.7) translateZ(-100px);
+  }
+  .lightbox-3d__card.is-next {
+    transform: translateX(40%) scale(0.7) translateZ(-100px);
+  }
+  .lightbox-3d__close {
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+  }
+}

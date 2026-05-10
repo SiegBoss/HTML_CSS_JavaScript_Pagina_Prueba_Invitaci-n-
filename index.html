@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elena & Mateo | Invitación Premium</title>
+
+    <!-- Tipografías Premium de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Enlaces a la futura arquitectura CSS -->
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+  </head>
+
+  <body>
+    <!-- PRELOADER ELEGANTE -->
+    <!-- Muestra una pantalla negra con los nombres antes de revelar la invitación -->
+    <div id="preloader" class="preloader">
+      <div class="preloader__content">
+        <span class="preloader__initials">E & M</span>
+        <div class="preloader__line"></div>
+      </div>
+    </div>
+
+    <!-- CONTROLADOR DE AUDIO FLOTANTE (Glassmorphism) -->
+    <!-- Queda fijo en la pantalla para pausar/reanudar la música -->
+    <button
+      id="audio-btn"
+      class="audio-controller glass-effect"
+      aria-label="Reproducir música"
+    >
+      <svg
+        class="audio-icon play-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+      </svg>
+      <svg
+        class="audio-icon pause-icon hidden"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <rect x="6" y="4" width="4" height="16"></rect>
+        <rect x="14" y="4" width="4" height="16"></rect>
+      </svg>
+    </button>
+
+    <!-- ESTRUCTURA PRINCIPAL DE LA INVITACIÓN -->
+    <main id="smooth-wrapper">
+      <!-- BLOQUE 1: HERO / BIENVENIDA -->
+      <section id="hero" class="hero-section">
+        <div class="hero__background"></div>
+
+        <canvas id="particles-canvas" class="hero__particles"></canvas>
+
+        <div class="hero__overlay"></div>
+
+        <div class="hero__content">
+          <p class="hero__pre-title fade-up">
+            Tenemos el honor de invitarte a la boda de
+          </p>
+
+          <h1 class="hero__title fade-up delay-1">
+            <span class="name">Elena</span>
+            <span class="ampersand">&</span>
+            <span class="name">Mateo</span>
+          </h1>
+
+          <p class="hero__quote fade-up delay-2">
+            "Bajo las estrellas, comienza nuestro paraíso."
+          </p>
+
+          <div class="hero__date fade-up delay-3">
+            <span>24 . 11 . 2026</span>
+          </div>
+        </div>
+
+        <div class="hero__scroll-indicator fade-up delay-4">
+          <span class="scroll-text">Descubrir</span>
+          <div class="scroll-line"></div>
+        </div>
+      </section>
+
+      <!-- Aquí irán los siguientes bloques (Historia, Reloj, Ubicación, etc.) -->
+      <!-- ============================================== -->
+      <!-- BLOQUE 2: HISTORIA Y TIEMPO                    -->
+      <!-- ============================================== -->
+
+      <!-- SECCIÓN: NUESTRA HISTORIA -->
+      <section id="historia" class="story-section">
+        <div class="story__container">
+          <!-- Imagen elegante de la pareja (Placeholder Unsplash Premium) -->
+          <div class="story__image-wrapper fade-up">
+            <div class="story__image-frame">
+              <img
+                src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"
+                alt="Elena y Mateo"
+                class="story__image"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <!-- Textos y narrativa -->
+          <div class="story__text-content">
+            <span class="section-subtitle fade-up">Cómo empezó todo</span>
+            <h2 class="section-title fade-up delay-1">Nuestra Historia</h2>
+            <div class="title-separator fade-up delay-1"></div>
+
+            <p class="story__paragraph fade-up delay-2">
+              Hay momentos en la vida que lo cambian todo. Un cruce de miradas,
+              una sonrisa inesperada y la certeza de haber encontrado el lugar
+              correcto. Así comenzó nuestro viaje, construyendo recuerdos y
+              soñando con un futuro juntos.
+            </p>
+            <p class="story__paragraph fade-up delay-3">
+              Hoy, nos emociona que seas parte del capítulo más importante de
+              nuestra historia. El principio de nuestro "para siempre".
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: CONTADOR REGRESIVO -->
+      <section id="contador" class="countdown-section">
+        <div class="countdown__content">
+          <span class="section-subtitle fade-up">La cuenta regresiva</span>
+          <h2 class="section-title fade-up delay-1">El Gran Día</h2>
+          <div class="title-separator fade-up delay-1"></div>
+
+          <!-- Estructura del reloj -->
+          <div class="countdown__timer fade-up delay-2" id="countdown-timer">
+            <!-- Días -->
+            <div class="countdown__item glass-effect">
+              <span class="countdown__number" id="cd-days">00</span>
+              <span class="countdown__label">Días</span>
+            </div>
+
+            <!-- Horas -->
+            <div class="countdown__item glass-effect">
+              <span class="countdown__number" id="cd-hours">00</span>
+              <span class="countdown__label">Hrs</span>
+            </div>
+
+            <!-- Minutos -->
+            <div class="countdown__item glass-effect">
+              <span class="countdown__number" id="cd-minutes">00</span>
+              <span class="countdown__label">Min</span>
+            </div>
+
+            <!-- Segundos -->
+            <div class="countdown__item glass-effect accent-box">
+              <span class="countdown__number" id="cd-seconds">00</span>
+              <span class="countdown__label">Seg</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- BLOQUE 3: LUGARES Y PROTOCOLO                  -->
+      <!-- ============================================== -->
+
+      <div id="map-modal" class="map-modal hidden">
+        <div class="map-modal__overlay"></div>
+        <div class="map-modal__content glass-effect">
+          <div class="map-modal__header">
+            <h3 class="map-modal__title">Ubicación</h3>
+            <button id="close-map" class="map-modal__close">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M18 6L6 18M6 6l12 12"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+          <div class="map-modal__body">
+            <div id="map-container" class="map-container"></div>
+          </div>
+        </div>
+      </div>
+
+      <section id="ubicaciones" class="locations-section">
+        <div class="locations__header">
+          <span class="section-subtitle fade-up">Dónde y Cuándo</span>
+          <h2 class="section-title fade-up delay-1">Ubicaciones</h2>
+          <div class="title-separator fade-up delay-1"></div>
+        </div>
+
+        <div class="locations__container">
+          <div class="location-card glass-effect fade-up delay-2">
+            <div class="location-card__icon-wrapper">
+              <svg
+                class="location-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  d="M12 2v20M8 6h8M12 14a4 4 0 100-8 4 4 0 000 8z"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <h3 class="location-card__title">Ceremonia Religiosa</h3>
+            <p class="location-card__time">18:00 HRS</p>
+            <p class="location-card__address">
+              Templo Expiatorio del Santísimo Sacramento<br />
+              <span class="address-detail"
+                >Av. López Cotilla 935, Zona Centro</span
+              >
+            </p>
+            <button
+              class="btn-premium btn-maps"
+              data-map="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3733.153926831417!2d-103.3583856!3d20.6734125!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8428b1ed0092c68f%3A0xc304a919e9de09!2sTemplo%20Expiatorio%20del%20Sant%C3%ADsimo%20Sacramento!5e0!3m2!1ses!2smx!4v1700000000000!5m2!1ses!2smx"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle
+                  cx="12"
+                  cy="10"
+                  r="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>Ver en Google Maps</span>
+            </button>
+          </div>
+
+          <div class="location-card glass-effect fade-up delay-3">
+            <div class="location-card__icon-wrapper">
+              <svg
+                class="location-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  d="M8 22h8M12 12v10M12 12C12 12 4 7 4 3h16c0 4-8 9-8 9z"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <h3 class="location-card__title">Recepción</h3>
+            <p class="location-card__time">20:30 HRS</p>
+            <p class="location-card__address">
+              Hacienda La Escoba<br />
+              <span class="address-detail">Carr. a Colotlán Km 5, Zapopan</span>
+            </p>
+            <button
+              class="btn-premium btn-maps"
+              data-map="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3728.877027581132!2d-103.443194!3d20.8366479!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8428a92d8f9e0b83%3A0xc3f92b7c62b2e8!2sHacienda%20La%20Escoba!5e0!3m2!1ses!2smx!4v1700000000000!5m2!1ses!2smx"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle
+                  cx="12"
+                  cy="10"
+                  r="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>Ver en Google Maps</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="dress-code fade-up delay-4">
+          <div class="dress-code__icon">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path
+                d="M16 16.5V20a2 2 0 01-2 2H10a2 2 0 01-2-2v-3.5M12 8a2 2 0 100-4 2 2 0 000 4zm0 0v8.5M7.5 10.5L12 8l4.5 2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <h3 class="dress-code__title">Código de Vestimenta</h3>
+          <div class="dress-code__tag">Rigurosa Etiqueta / Black Tie</div>
+          <p class="dress-code__note">
+            Nos encantaría verlos lucir espectaculares. <br />Por favor, mujeres
+            evitar vestido blanco o colores claros.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- BLOQUE 4: INMERSIÓN (GALERÍA Y MÚSICA)         -->
+      <!-- ============================================== -->
+
+      <div id="lightbox-3d" class="lightbox-3d hidden">
+        <div class="lightbox-3d__overlay"></div>
+
+        <button id="close-lightbox-3d" class="lightbox-3d__close">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M18 6L6 18M6 6l12 12"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+
+        <div class="lightbox-3d__track" id="lightbox-track"></div>
+
+        <button class="lightbox-3d__nav btn-prev" id="lightbox-prev">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <path
+              d="M15 19l-7-7 7-7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+        <button class="lightbox-3d__nav btn-next" id="lightbox-next">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <path
+              d="M9 5l7 7-7 7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <!-- SECCIÓN: INTEGRACIÓN SPOTIFY (SIMULADA) -->
+      <section id="cancion" class="music-section">
+        <div class="music__container fade-up">
+          <span class="section-subtitle">Nuestra Canción & Tu Ritmo</span>
+          <h2 class="section-title">Play The Moment</h2>
+
+          <div class="spotify-player glass-effect fade-up delay-1">
+            <img
+              src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=300&q=80"
+              alt="Album Cover"
+              class="spotify-player__cover"
+            />
+
+            <div class="spotify-player__info">
+              <h4 class="spotify-player__song">Yellow</h4>
+              <p class="spotify-player__artist">Coldplay</p>
+            </div>
+
+            <div class="spotify-player__visualizer">
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+            </div>
+
+            <div class="spotify-player__icon">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.84.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.84.241 1.2zM20.16 9.6C16.44 7.38 9.54 7.14 5.58 8.4c-.6.18-1.2-.18-1.38-.72-.18-.6.18-1.2.72-1.38 4.68-1.44 12.48-1.2 16.92 1.44.539.3.719 1.02.419 1.56-.299.48-1.02.659-1.559.3z"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <div class="song-request glass-effect fade-up delay-2">
+            <h3 class="song-request__title">¿Qué canción no puede faltar?</h3>
+            <p class="song-request__desc">
+              Ayúdanos a armar la playlist perfecta de la fiesta. Pega el link
+              de Spotify de tu canción favorita.
+            </p>
+
+            <form
+              id="spotify-form"
+              class="song-request__form"
+              onsubmit="return false;"
+            >
+              <input
+                type="url"
+                id="spotify-link"
+                class="form-input"
+                placeholder="Pega el enlace de Spotify aquí..."
+                required
+              />
+              <button
+                type="submit"
+                class="btn-premium btn-song"
+                onclick="alert('DEMO: ¡Canción enviada exitosamente al DJ!')"
+              >
+                <span>Enviar Sugerencia</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: GALERÍA ASIMÉTRICA -->
+      <section id="galeria" class="gallery-section">
+        <div class="gallery__header">
+          <span class="section-subtitle fade-up">Nuestra Historia</span>
+          <h2 class="section-title fade-up delay-1">Momentos & Memorias</h2>
+          <div class="title-separator fade-up delay-1"></div>
+        </div>
+
+        <div class="gallery__container">
+          <div class="gallery-item item-v glass-effect fade-up delay-2">
+            <img
+              src="img/galeria/1330653.png"
+              alt="Momento de Boda 1"
+              loading="lazy"
+            />
+            <div class="item-overlay"></div>
+          </div>
+
+          <div class="gallery-item item-h glass-effect fade-up delay-3">
+            <img
+              src="img/galeria/1330761.png"
+              alt="Momento de Boda 2"
+              loading="lazy"
+            />
+            <div class="item-overlay"></div>
+          </div>
+
+          <div class="gallery-item glass-effect fade-up delay-4">
+            <img
+              src="img/galeria/1331312.png"
+              alt="Momento de Boda 3"
+              loading="lazy"
+            />
+            <div class="item-overlay"></div>
+          </div>
+
+          <div class="gallery-item item-b glass-effect fade-up delay-1">
+            <img
+              src="img/galeria/1338664.png"
+              alt="Momento de Boda 4"
+              loading="lazy"
+            />
+            <div class="item-overlay"></div>
+          </div>
+
+          <div class="gallery-item item-v glass-effect fade-up delay-2">
+            <img
+              src="img/galeria/1344472.png"
+              alt="Momento de Boda 5"
+              loading="lazy"
+            />
+            <div class="item-overlay"></div>
+          </div>
+
+          <div class="gallery-item item-h glass-effect fade-up delay-3">
+            <img
+              src="img/galeria/1339872.png"
+              alt="Momento de Boda 6"
+              loading="lazy"
+            />
+            <div class="item-overlay"></div>
+          </div>
+
+          <div class="gallery-item glass-effect fade-up delay-4">
+            <img
+              src="img/galeria/1344472.png"
+              alt="Momento de Boda 7"
+              loading="lazy"
+            />
+            <div class="item-overlay"></div>
+          </div>
+
+          <div class="gallery-item item-v glass-effect fade-up delay-1">
+            <img
+              src="img/galeria/1338667.png"
+              alt="Momento de Boda 8"
+              loading="lazy"
+            />
+            <div class="item-overlay"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- BLOQUE 5: ITINERARIO, HOSPEDAJE Y RSVP DEMO    -->
+      <!-- ============================================== -->
+
+      <!-- SECCIÓN: ITINERARIO (TIMELINE) -->
+      <section id="itinerario" class="timeline-section">
+        <div class="timeline__header">
+          <span class="section-subtitle fade-up">El plan perfecto</span>
+          <h2 class="section-title fade-up delay-1">Itinerario</h2>
+          <div class="title-separator fade-up delay-1"></div>
+        </div>
+
+        <div class="timeline__container fade-up delay-2">
+          <!-- Línea central del tiempo -->
+          <div class="timeline__line"></div>
+
+          <!-- Evento 1 -->
+          <div class="timeline__item left">
+            <div class="timeline__dot"></div>
+            <div class="timeline__content glass-effect">
+              <h4 class="timeline__time">18:00</h4>
+              <h3 class="timeline__title">Ceremonia Religiosa</h3>
+              <p class="timeline__desc">El momento del "Sí, acepto".</p>
+            </div>
+          </div>
+
+          <!-- Evento 2 -->
+          <div class="timeline__item right">
+            <div class="timeline__dot"></div>
+            <div class="timeline__content glass-effect">
+              <h4 class="timeline__time">19:30</h4>
+              <h3 class="timeline__title">Cóctel de Bienvenida</h3>
+              <p class="timeline__desc">
+                Música en vivo y bebidas refrescantes.
+              </p>
+            </div>
+          </div>
+
+          <!-- Evento 3 -->
+          <div class="timeline__item left">
+            <div class="timeline__dot"></div>
+            <div class="timeline__content glass-effect">
+              <h4 class="timeline__time">21:00</h4>
+              <h3 class="timeline__title">Banquete</h3>
+              <p class="timeline__desc">Cena a tres tiempos y brindis.</p>
+            </div>
+          </div>
+
+          <!-- Evento 4 -->
+          <div class="timeline__item right">
+            <div class="timeline__dot"></div>
+            <div class="timeline__content glass-effect">
+              <h4 class="timeline__time">23:00</h4>
+              <h3 class="timeline__title">¡A celebrar!</h3>
+              <p class="timeline__desc">
+                Apertura de pista y fiesta hasta el amanecer.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: HOSPEDAJE Y TURISMO -->
+      <section id="hospedaje" class="tourism-section">
+        <div class="tourism__header">
+          <span class="section-subtitle fade-up">Descubre la ciudad</span>
+          <h2 class="section-title fade-up delay-1">Hospedaje y Turismo</h2>
+          <div class="title-separator fade-up delay-1"></div>
+          <p class="tourism__intro fade-up delay-2">
+            Hemos preparado recomendaciones especiales para que tu estancia sea
+            inolvidable.
+          </p>
+        </div>
+
+        <div class="tourism__grid">
+          <div class="tourism-card glass-effect fade-up delay-1">
+            <div class="tourism-card__img-wrapper">
+              <img
+                src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80"
+                alt="Hotel"
+                class="tourism-card__img"
+              />
+            </div>
+            <div class="tourism-card__content">
+              <h3 class="tourism-card__title">Hotel Grand Premium</h3>
+              <p class="tourism-card__desc">
+                Tarifa preferencial mencionando nuestra boda. Ubicado a solo 10
+                minutos de la recepción.
+              </p>
+              <a href="#demo" class="btn-premium btn-full"
+                >Reservar Habitación</a
+              >
+            </div>
+          </div>
+
+          <div class="tourism-card glass-effect fade-up delay-2">
+            <div class="tourism-card__img-wrapper">
+              <img
+                src="https://images.unsplash.com/photo-1518182170546-076616fdcbfe?auto=format&fit=crop&w=600&q=80"
+                alt="Turismo"
+                class="tourism-card__img"
+              />
+            </div>
+            <div class="tourism-card__content">
+              <h3 class="tourism-card__title">Centro Histórico</h3>
+              <p class="tourism-card__desc">
+                Visita la Catedral y pasea por los portales. Lugares mágicos que
+                no te puedes perder.
+              </p>
+              <a href="#demo" class="btn-premium btn-full">Ver Guía Completa</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: CONFIRMACIÓN DE ASISTENCIA (RSVP DEMO) -->
+      <section id="rsvp" class="rsvp-section">
+        <div class="rsvp__container">
+          <span class="section-subtitle fade-up">Acompáñanos</span>
+          <h2 class="section-title fade-up delay-1">RSVP</h2>
+          <p class="rsvp__instruction fade-up delay-1">
+            Por favor, confirma tu asistencia antes del 1 de Noviembre.
+          </p>
+
+          <!-- Formulario Premium -->
+          <form
+            id="rsvp-form"
+            class="rsvp__form glass-effect fade-up delay-2"
+            onsubmit="return false;"
+          >
+            <div class="form-group">
+              <input
+                type="text"
+                id="guest-name"
+                class="form-input"
+                placeholder="Nombre completo"
+                required
+              />
+              <label for="guest-name" class="form-label">Nombre completo</label>
+            </div>
+
+            <div class="form-group">
+              <select id="guest-count" class="form-input" required>
+                <option value="" disabled selected>Número de boletos</option>
+                <option value="1">1 Persona</option>
+                <option value="2">2 Personas</option>
+                <option value="3">3 Personas</option>
+                <option value="4">4 Personas</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <textarea
+                id="guest-message"
+                class="form-input textarea"
+                placeholder="Mensaje para los novios o restricciones alimenticias"
+                rows="3"
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn-premium btn-submit">
+              <span>Confirmar Asistencia</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- MODAL DEL CÓDIGO QR (OCULTO POR DEFECTO)       -->
+      <!-- ============================================== -->
+      <div id="qr-modal" class="qr-modal hidden">
+        <div class="qr-modal__overlay"></div>
+        <div class="qr-modal__content glass-effect">
+          <!-- Estado 1: Cargando (Simulando conexión) -->
+          <div id="qr-loader" class="qr-state active">
+            <div class="spinner"></div>
+            <p>Generando tu pase VIP...</p>
+          </div>
+
+          <!-- Estado 2: Éxito y QR Visual -->
+          <div id="qr-success" class="qr-state hidden">
+            <h3 class="qr-title">¡Asistencia Confirmada!</h3>
+            <p class="qr-subtitle">Presenta este código en la entrada</p>
+
+            <div class="qr-code-wrapper">
+              <!-- Canvas donde inyectaremos un patrón visual de QR con JS -->
+              <canvas id="qr-canvas" width="200" height="200"></canvas>
+            </div>
+
+            <div class="qr-details">
+              <p>
+                <strong>Invitado:</strong> <span id="display-name">---</span>
+              </p>
+              <p>
+                <strong>Pases válidos:</strong>
+                <span id="display-count">---</span>
+              </p>
+            </div>
+
+            <button id="close-modal" class="btn-premium btn-close">
+              Cerrar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- BLOQUE 6: MESA DE REGALOS Y CIERRE             -->
+      <!-- ============================================== -->
+
+      <!-- SECCIÓN: MESA DE REGALOS -->
+      <section id="regalos" class="gifts-section">
+        <div class="gifts__header">
+          <span class="section-subtitle fade-up">Nuestra nueva vida</span>
+          <h2 class="section-title fade-up delay-1">Mesa de Regalos</h2>
+          <div class="title-separator fade-up delay-1"></div>
+          <p class="gifts__text fade-up delay-2">
+            El mejor regalo es tu presencia, pero si deseas tener un detalle con
+            nosotros, te compartimos nuestras sugerencias.
+          </p>
+        </div>
+
+        <div class="gifts__container">
+          <!-- Opción 1: Amazon -->
+          <div class="gift-card glass-effect fade-up delay-1">
+            <div class="gift-card__icon">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M14.94 10.45c-1.39-.77-2.4-1.16-3.8-1.16-1.55 0-2.32.74-2.32 1.63 0 1.05 1.05 1.43 3.02 2.05 3.06.97 4.76 2.13 4.76 4.6 0 2.9-2.28 4.72-5.5 4.72-2.32 0-4.6-.74-5.96-1.78l1.39-2.4c1.12.89 3.02 1.66 4.68 1.66 1.7 0 2.44-.7 2.44-1.63 0-1.12-1.05-1.51-2.9-2.05-3.02-.93-4.88-2.01-4.88-4.64 0-2.9 2.2-4.68 5.34-4.68 2.09 0 4.14.7 5.42 1.63l-1.69 2.05zM22.95 21.6c-2.4 1.7-6.04 2.4-9.64 2.4-4.88 0-9.25-1.51-11.77-3.76l1.01-1.63c2.17 1.94 6.2 3.25 10.53 3.25 3.17 0 6.2-.58 8.44-1.94l1.43 1.68zM22.56 18.27c-.43.58-1.55.77-2.52.5-1.55-.43-1.63-1.82-1.63-1.82 1.82 0 3.25-1.28 3.37-2.32.12-1.05-1.43-1.43-1.43-1.43-1.08.77-2.28.39-2.28.39-.46-1.63 1.16-2.52 1.16-2.52 1.28.39 1.7 1.43 1.7 1.43.93-.89 1.55-2.09 1.55-2.09-.23 1.24-.97 2.05-.97 2.05.97-.23 1.94-.74 1.94-.74-.39 1.05-1.2 1.86-1.2 1.86-.31 1.94 1.82 4.49 1.82 4.49z"
+                />
+              </svg>
+            </div>
+            <h3 class="gift-card__title">Amazon</h3>
+            <p class="gift-card__desc">Lista de regalos hogar</p>
+            <a href="#demo" class="btn-premium btn-gift">Ver Lista</a>
+          </div>
+
+          <!-- Opción 2: Mercado Libre -->
+          <div class="gift-card glass-effect fade-up delay-2">
+            <div class="gift-card__icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <h3 class="gift-card__title">Mercado Libre</h3>
+            <p class="gift-card__desc">Mesa de regalos virtual</p>
+            <a href="#demo" class="btn-premium btn-gift">Ver Lista</a>
+          </div>
+
+          <!-- Opción 3: Transferencia / Lluvia de Sobres -->
+          <div class="gift-card glass-effect fade-up delay-3">
+            <div class="gift-card__icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="2" ry="2" />
+                <path
+                  d="M3 10h18M7 15h.01"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <h3 class="gift-card__title">Cuenta Bancaria</h3>
+            <p class="gift-card__desc">Aportación voluntaria</p>
+            <button
+              class="btn-premium btn-gift"
+              onclick="
+                alert(
+                  'DEMO: Se copiaría la CLABE al portapapeles y se mostraría una notificación elegante.',
+                )
+              "
+            >
+              Ver Datos
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: CIERRE Y HASHTAG -->
+      <section class="closing-section">
+        <div class="closing__background"></div>
+        <div class="closing__content">
+          <span class="section-subtitle fade-up">Comparte el momento</span>
+
+          <div class="hashtag-box glass-effect fade-up delay-1">
+            <svg
+              class="instagram-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <path
+                d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zM17.5 6.5h.01"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <h2 class="hashtag__text">#ElenaYMateo2026</h2>
+          </div>
+
+          <p class="closing__thankyou fade-up delay-2">
+            Gracias por ser parte de nuestra historia.
+          </p>
+          <div class="closing__names fade-up delay-3">
+            <span>E</span>
+            <span class="ampersand">&</span>
+            <span>M</span>
+          </div>
+        </div>
+
+        <!-- Firma sutil del estudio desarrollador -->
+        <div class="developer-signature">
+          <p>Diseñado con ♥ por Tu Estudio Premium</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/scroll-effects.js"></script>
+    <script src="js/media-player.js"></script>
+    <script src="js/countdown.js"></script>
+    <script src="js/rsvp-demo.js"></script>
+    <script src="js/particles.js"></script>
+  </body>
+</html>
