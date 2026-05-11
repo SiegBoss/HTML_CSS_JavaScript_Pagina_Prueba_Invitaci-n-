@@ -2,6 +2,8 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  /* [CORRECCIÓN] Elimina el cuadro azul/gris al tocar elementos en móviles */
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
