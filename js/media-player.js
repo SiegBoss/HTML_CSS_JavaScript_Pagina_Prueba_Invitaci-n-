@@ -53,21 +53,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // 3. Autoplay Seguro para Móviles (iOS / Android)
-  // Al tocar "Abrir Invitación", el celular autoriza el audio sin problemas.
   if (startBtn) {
     startBtn.addEventListener("click", () => {
+      // Forzamos la carga del audio dentro del gesto del usuario antes de darle play
+      bgMusic.load();
       playMusic();
     });
 
-    // Soporte extra para toques rápidos (Tap) en pantallas táctiles
-    startBtn.addEventListener(
-      "touchstart",
-      () => {
-        if (!isPlaying) {
-          playMusic();
-        }
-      },
-      { passive: true },
-    );
+    // IMPORTANTE: Borramos el event listener de "touchstart" que tenías aquí,
+    // ya que estaba causando conflictos con las políticas de Apple y Google.
   }
 });
