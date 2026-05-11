@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const pauseIcon = document.querySelector(".pause-icon");
 
   // 1. AQUÍ PONES TU CANCIÓN: Cambia esta ruta por la de tu archivo (ej. "audio/nuestra-cancion.mp3")
-  const bgMusic = new Audio("/audio/Musica.mpeg");
+  const bgMusic = new Audio("audio/Musica.mpeg");
 
   bgMusic.loop = true;
   bgMusic.volume = 0.4; // Volumen premium (sutil, 40% para no asustar al invitado)
